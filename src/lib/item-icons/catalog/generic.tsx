@@ -1,0 +1,110 @@
+import {
+  Wallet,
+  TrendingUp,
+  Snowflake,
+  CreditCard,
+  LineChart,
+  Bitcoin,
+  Landmark,
+  PieChart,
+  Home,
+  Coins,
+} from "lucide-react";
+import type { IconEntry } from "../types";
+import {
+  TONE_CASH,
+  TONE_INVESTMENT,
+  TONE_FROZEN,
+  TONE_LIABILITY,
+  TONE_BANK_BLUE,
+  TONE_BTC,
+  TONE_BANK_GREEN,
+  TONE_BANK_ORANGE,
+  TONE_BANK_PURPLE,
+} from "../tone";
+
+// Generic icons — category fallbacks + common asset-type fallbacks.
+// All use lucide-react (already bundled). `generic-cash/investment/frozen/liability`
+// share tone with the 4 fixed categories for visual consistency.
+export const GENERIC_ICONS: IconEntry[] = [
+  {
+    id: "generic-cash",
+    displayName: "现金",
+    aliases: ["cash", "现金", "钱包"],
+    tone: TONE_CASH,
+    category: "generic",
+    render: ({ size }) => <Wallet size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-investment",
+    displayName: "投资",
+    aliases: ["investment", "投资"],
+    tone: TONE_INVESTMENT,
+    category: "generic",
+    render: ({ size }) => <TrendingUp size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-frozen",
+    displayName: "冻结",
+    aliases: ["frozen", "冻结", "锁定"],
+    tone: TONE_FROZEN,
+    category: "generic",
+    render: ({ size }) => <Snowflake size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-liability",
+    displayName: "负债",
+    aliases: ["liability", "负债", "欠款"],
+    tone: TONE_LIABILITY,
+    category: "generic",
+    render: ({ size }) => <CreditCard size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-stock",
+    displayName: "股票",
+    aliases: ["stock", "stocks", "股票", "证券"],
+    tone: TONE_INVESTMENT,
+    category: "generic",
+    render: ({ size }) => <LineChart size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-crypto",
+    displayName: "加密货币",
+    aliases: ["crypto", "加密货币", "数字货币", "虚拟货币"],
+    tone: TONE_BTC,
+    category: "generic",
+    render: ({ size }) => <Bitcoin size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-bank",
+    displayName: "银行",
+    aliases: ["bank", "银行", "储蓄"],
+    tone: TONE_BANK_BLUE,
+    category: "generic",
+    render: ({ size }) => <Landmark size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-fund",
+    displayName: "基金",
+    aliases: ["fund", "基金", "理财"],
+    tone: TONE_BANK_PURPLE,
+    category: "generic",
+    render: ({ size }) => <PieChart size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-realestate",
+    displayName: "房产",
+    aliases: ["realestate", "real estate", "房产", "房屋", "不动产"],
+    tone: TONE_BANK_GREEN,
+    category: "generic",
+    render: ({ size }) => <Home size={size} aria-hidden="true" />,
+  },
+  {
+    id: "generic-gold",
+    displayName: "黄金",
+    aliases: ["gold", "黄金", "贵金属"],
+    tone: TONE_BANK_ORANGE,
+    category: "generic",
+    render: ({ size }) => <Coins size={size} aria-hidden="true" />,
+  },
+];
